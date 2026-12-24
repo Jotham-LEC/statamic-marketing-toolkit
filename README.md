@@ -55,7 +55,7 @@ The preview updates as you type, for Google and for shares on Facebook, LinkedIn
 ## Requirements
 
 - **PHP 8.3+** with `curl` and `dom`, and the `mbstring` and `openssl` that Laravel itself requires.
-- **Statamic 6.34+**. Core is enough; multi-site needs Statamic Pro, as Statamic itself does.
+- **Statamic 6.44.3+**. Core is enough; multi-site needs Statamic Pro, as Statamic itself does.
 - **A database** Laravel can migrate, even on a flat-file site, for the 404 log, reports and redirect hit counts. SQLite is fine. Redirect rules are YAML files in `content/redirects/`, committed with the site, or a table if you prefer.
 - **A serializing cache store**: `file`, `redis`, `database`, or `memcached`, not `array`. Automatic redirects compare an entry with the copy loaded before it was edited.
 - **`imagick`** for share cards and favicons. Without it, pages use their uploaded share image, and `gd` draws favicons from a PNG or JPEG.

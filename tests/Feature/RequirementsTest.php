@@ -7,10 +7,10 @@ function composerJson(): array
     return json_decode(file_get_contents(__DIR__.'/../../composer.json'), true);
 }
 
-/** `^8.3` or `^6.31` as `8.3` or `6.31`. */
+/** `^8.3` or `^6.44.3` as `8.3` or `6.44.3`. */
 function minimum(string $constraint): string
 {
-    preg_match('/\d+\.\d+/', $constraint, $match);
+    preg_match('/\d+\.\d+(\.\d+)?/', $constraint, $match);
 
     return $match[0];
 }

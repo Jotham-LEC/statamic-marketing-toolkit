@@ -134,20 +134,36 @@ function seoGlobal(array $values, string $site = 'default'): void
 }
 
 /**
+ * Turns multisite on with these sites, and moves the entries already made into
+ * the default site's folder, as Statamic's `multisite` command does: on Statamic
+ * 6.45 a multi-site Stache that indexes an entry outside a site folder fails.
+ *
+ * @param  array<string, array<string, string>>  $sites
+ */
+function enableMultisite(array $sites): void
+{
+    $entries = Entry::all();
+    $entries->each->deleteQuietly();
+
+    config(['statamic.editions.pro' => true, 'statamic.system.multisite' => true]);
+    Site::setSites($sites);
+
+    Collection::findByHandle('home')->sites(array_keys($sites))->save();
+    Collection::findByHandle('pages')->sites(array_keys($sites))->save();
+
+    $entries->each(fn (EntryContract $entry) => $entry->locale('default')->saveQuietly());
+}
+
+/**
  * Two sites on two domains, as Statamic Pro runs them: `default` on
  * example.test and `cothinking` on cothink.test. Home and pages are on both.
  */
 function multisite(): void
 {
-    config(['statamic.editions.pro' => true, 'statamic.system.multisite' => true]);
-
-    Site::setSites([
+    enableMultisite([
         'default' => ['name' => 'Acme', 'url' => 'https://example.test/', 'locale' => 'en_US'],
         'cothinking' => ['name' => 'CoThinking', 'url' => 'https://cothink.test/', 'locale' => 'en_GB'],
     ]);
-
-    Collection::findByHandle('home')->sites(['default', 'cothinking'])->save();
-    Collection::findByHandle('pages')->sites(['default', 'cothinking'])->save();
 }
 
 /**
@@ -157,17 +173,12 @@ function multisite(): void
  */
 function multilang(): void
 {
-    config(['statamic.editions.pro' => true, 'statamic.system.multisite' => true]);
-
-    Site::setSites([
+    enableMultisite([
         'default' => ['name' => 'Acme', 'url' => 'https://example.test/', 'locale' => 'en_US'],
         'fr' => ['name' => 'Acme', 'url' => 'https://example.test/fr/', 'locale' => 'fr_FR'],
         'uk' => ['name' => 'Acme', 'url' => 'https://example.test/uk/', 'locale' => 'en_GB'],
         'de' => ['name' => 'Acme', 'url' => 'https://de.example.test/', 'locale' => 'de_DE'],
     ]);
-
-    Collection::findByHandle('home')->sites(['default', 'fr', 'uk', 'de'])->save();
-    Collection::findByHandle('pages')->sites(['default', 'fr', 'uk', 'de'])->save();
 }
 
 /**

@@ -19,7 +19,7 @@ You are moving an existing Statamic site to Marketing Toolkit, without losing an
 
 Read, and report back in a short summary:
 
-- `composer.json`: the Statamic and PHP versions (the addon needs Statamic 6.34+ and PHP 8.3+), and any SEO, redirect, sitemap, favicon or tracking packages.
+- `composer.json`: the Statamic and PHP versions (the addon needs Statamic 6.44.3+ and PHP 8.3+), and any SEO, redirect, sitemap, favicon or tracking packages.
 - The layouts and partials in `resources/views`: every `<title>`, meta description, canonical, Open Graph, Twitter, hreflang and JSON-LD tag, every tracking snippet, and the tags of other SEO add-ons.
 - The blueprints in `resources/blueprints` and the fieldsets in `resources/fieldsets`: the fields that hold SEO values, and where (a group, top-level fields, another add-on's fieldset).
 - How content is stored: flat files under `content/`, or a database (Eloquent driver), for entries, terms and globals.

@@ -22,6 +22,13 @@ parameters:
         -
             identifier: nullCoalesce.expr
             path: src/Reports/ReportSettings.php
+        # Statamic's Token facade says find() always returns a Token, and the statamicToken() request macro is read
+        # through it; its repository returns null for an unknown token, and the macro returns null without one.
+        # (Older Statamic and Larastan releases don't report it, hence reportUnmatched.)
+        -
+            identifier: nullsafe.neverNull
+            message: '#Statamic\\Contracts\\Tokens\\Token#'
+            reportUnmatched: false
         # Statamic's docblock: manipulate() returns a string only when given no item.
         -
             identifier: method.nonObject

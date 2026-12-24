@@ -6,7 +6,7 @@ From nothing to a site with meta tags, a sitemap, share cards, redirects and rep
 
 ## What you need
 
-- **Statamic 6.34+** (Core is enough) on **PHP 8.3+**, with the PHP extensions in [the README's requirements](../README.md#requirements). Several sites and languages need Statamic Pro, as Statamic itself does; see [Several sites and languages](developers.md#several-sites-and-languages).
+- **Statamic 6.44.3+** (Core is enough) on **PHP 8.3+**, with the PHP extensions in [the README's requirements](../README.md#requirements). Several sites and languages need Statamic Pro, as Statamic itself does; see [Several sites and languages](developers.md#several-sites-and-languages).
 - **PHP's `imagick` extension** for the generated share cards. Without it pages use their uploaded or default share image instead of a card, and favicons are drawn with `gd`, from a PNG or JPEG only; everything else works.
 - **A database** Laravel can migrate. The 404 log, reports and redirect hit counts live in tables, even on a flat-file site; SQLite is fine. Redirect rules are files in `content/redirects/` by default (or a table; see [configuration.md](configuration.md#where-redirects-are-kept)).
 - **A cache store that serializes**: `file`, `redis`, `database` or `memcached`. Not `array`: automatic redirects need to compare an entry with the copy loaded before it was edited, and the `array` store hands back the same object.

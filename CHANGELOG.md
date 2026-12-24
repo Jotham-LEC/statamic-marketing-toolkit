@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.32.1 – 2026-12-24
+
+### Changed
+- **Marketing Toolkit needs Statamic 6.44.3 or later.** Every release from 6.34 to 6.44.2 has security advisories against it (a file-type check on uploads, asset crops reading other files, and two elevated-session bypasses), and Composer no longer installs them. 6.44.3 is the first release without one.
+
+### Fixed
+- **The suite passes on Statamic 6.45.** Nothing the addon does changed: the tests' multi-site setup now moves the entries it already made into the default site, as Statamic's `multisite` command does; the tree redirect tests allow for Statamic adding each new entry to its collection's tree; and the redirect form test accepts the status as the integer Statamic now hands the select.
+
+### Upgrading
+- **Update Statamic first if it is older than 6.44.3** (`composer update statamic/cms`). Nothing else to do.
+
 ## 0.32.0 – 2026-12-24
 
 ### Added

@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Event;
 use JothamLec\MarketingToolkit\Redirects\AutoRedirects;
+use JothamLec\MarketingToolkit\Redirects\RedirectRepository;
 use Statamic\Events\EntrySaving;
 use Statamic\Facades\Collection;
 use Statamic\Facades\Entry;
@@ -17,6 +18,17 @@ pest()->group('redirects');
 function redirectMap(): array
 {
     return redirectRules()->sortBy('source')->pluck('target', 'source')->all();
+}
+
+/**
+ * Deletes every redirect, for a test that lays out its starting tree first. Statamic
+ * 6.45 appends each new entry to its collection's tree as it is saved, so nesting
+ * them afterwards really moves them, and their redirects are not the test's subject.
+ */
+function forgetRedirects(): void
+{
+    $repository = app(RedirectRepository::class);
+    redirectRules()->each(fn ($rule) => $repository->delete($rule));
 }
 
 /**
@@ -139,7 +151,7 @@ test('a page moved in a tree takes the pages under it along', function () {
 
     $tree = $collection->structure()->in('default');
     $tree->tree([['entry' => $guide->id()], ['entry' => $setup->id(), 'children' => [['entry' => $install->id()]]]])->save();
-    expect(redirectMap())->toBe([]);
+    forgetRedirects();
 
     $tree = $collection->structure()->in('default')->syncOriginal();
     $tree->tree([['entry' => $guide->id(), 'children' => [['entry' => $setup->id(), 'children' => [['entry' => $install->id()]]]]]])->save();
@@ -155,6 +167,7 @@ test('renaming a page in a tree redirects the pages under it as well', function 
     $setup = entryIn('docs', 'setup');
     $install = entryIn('docs', 'install');
     $collection->structure()->in('default')->tree([['entry' => $setup->id(), 'children' => [['entry' => $install->id()]]]])->save();
+    forgetRedirects();
 
     reloaded($setup)->slug('getting-started')->save();
 

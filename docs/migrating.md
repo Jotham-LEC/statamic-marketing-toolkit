@@ -9,7 +9,7 @@ If you use an AI coding agent, such as Claude Code, the [migration skill](agent-
 ## 1. Before you start
 
 - [ ] Work on a new git branch, with a copy of the database if the site has one.
-- [ ] Note the Statamic and PHP versions. Marketing Toolkit needs Statamic 6.34 or later and PHP 8.3 or later (see the [requirements](../README.md#requirements)).
+- [ ] Note the Statamic and PHP versions. Marketing Toolkit needs Statamic 6.44.3 or later and PHP 8.3 or later (see the [requirements](../README.md#requirements)).
 - [ ] List what the site does today for SEO: the add-ons it uses (SEO Pro, Advanced SEO, Aardvark SEO, Redirect, or others), the meta tags in its layouts, its sitemap and robots.txt, its icons, and any JSON-LD.
 - [ ] List its tracking: Google Tag Manager, Google Analytics, PostHog, the Meta Pixel, LinkedIn, and the cookie banner, wherever their snippets live (a layout, a partial, or `.env`).
 - [ ] Save a baseline of the live site, so that you can compare it afterwards. For ten or so pages of different kinds (home, a page, an article, a listing page, a 404), save the `<head>` of the rendered HTML. Also save `/sitemap.xml` and `/robots.txt`.

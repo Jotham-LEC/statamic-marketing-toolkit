@@ -44,10 +44,11 @@ test('creating a redirect through the publish form, and the checks it must pass'
         ->assertInertia(fn (AssertableInertia $page) => $page
             ->component('marketing-toolkit::RedirectForm', false)
             ->where('values.source', '/from-a-404')
-            ->where('values.status', '301')
+            // Statamic 6.45 hands the select its option's key, the integer; older releases the string.
+            ->where('values.status', fn (int|string $status) => (string) $status === '301')
             ->where('submitMethod', 'post'));
 
-    $response = $this->postJson(cp_route('mt.redirects.store'), ['source' => '/blog/*', 'target' => '/essays/$1', 'status' => '302', 'active' => true])->assertOk();
+    $response = $this->postJson(cp_route('mt.redirects.store'), ['source' => '/blog/*', 'target' => '/essays/$1', 'status' => 302, 'active' => true])->assertOk();
     $redirect = redirectRules()->sole();
 
     expect($response->json('redirect'))->toBe(cp_route('mt.redirects.edit', $redirect->id))

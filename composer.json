@@ -19,7 +19,7 @@
         "ext-dom": "*",
         "league/html-to-markdown": "^5.2",
         "simonhamp/the-og": "^0.8",
-        "statamic/cms": "^6.34"
+        "statamic/cms": "^6.44.3"
     },
     "suggest": {
         "ext-gd": "Draws favicons when Imagick isn't installed",
