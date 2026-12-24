@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.32.0 – 2026-12-24
+
+### Added
+- **The favicons directory can be moved with `favicons.path`.** The icons were always kept in `storage/app/marketing-toolkit/favicons`, and saving Brand deletes that whole directory. In a site's parallel test run, one process saving Brand deleted the icons another had just made, and `/favicon.ico` answered 404 at random. Point `favicons.path` at a directory per process (from `ParallelTesting::token()`); `null`, the default, keeps the old place.
+
+### Upgrading
+- **Nothing to do.** Without `favicons.path` the icons stay where they were.
+
 ## 0.31.2 – 2026-10-27
 
 ### Fixed

@@ -308,8 +308,9 @@ It runs as global middleware, outside the routes, so it also converts pages the 
 | Key | Default | |
 |---|---|---|
 | `favicons.enabled` | `true` | Make the icons from **Icon** in Marketing → Brand, serve them, and print their links in `<s:mt:head />` (or `<s:mt:favicons />`). |
+| `favicons.path` | `null` | The directory the icons are kept in; `null` is `storage/app/marketing-toolkit/favicons`. Saving Brand empties it, so give each process of a parallel test run its own (`perProcess()`-style, with `ParallelTesting::token()`). |
 
-From one image the addon makes `/favicon.ico` (16, 32 and 48 px), `/favicon.svg` (an SVG upload, as it is), `/apple-touch-icon.png` (180 px, on the icon background), `/icon-192.png`, `/icon-512.png` and `/site.webmanifest` (the site's name, short name and colours). They're made once per version of the image and colours, kept in `storage/app/marketing-toolkit/favicons`, made again when Brand is saved, and served without a session or cookie. A file of the same name in `public/` wins, so delete old ones there. Drawing SVG needs PHP's Imagick; with GD alone an SVG gives `/favicon.svg` and the manifest, so upload a PNG on such hosts.
+From one image the addon makes `/favicon.ico` (16, 32 and 48 px), `/favicon.svg` (an SVG upload, as it is), `/apple-touch-icon.png` (180 px, on the icon background), `/icon-192.png`, `/icon-512.png` and `/site.webmanifest` (the site's name, short name and colours). They're made once per version of the image and colours, kept in `storage/app/marketing-toolkit/favicons` (or `favicons.path`), made again when Brand is saved, and served without a session or cookie. A file of the same name in `public/` wins, so delete old ones there. Drawing SVG needs PHP's Imagick; with GD alone an SVG gives `/favicon.svg` and the manifest, so upload a PNG on such hosts.
 
 ## Report settings
 

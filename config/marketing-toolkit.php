@@ -343,12 +343,14 @@ return [
     | The addon makes /favicon.ico, /favicon.svg, /apple-touch-icon.png,
     | /icon-192.png, /icon-512.png and /site.webmanifest from the icon in
     | Brand, and prints their <link> tags in <s:mt:head />. A file of the same
-    | name in public/ wins.
+    | name in public/ wins. They are kept in `path`, which saving Brand empties;
+    | null keeps them in storage/app/marketing-toolkit/favicons.
     |
     */
 
     'favicons' => [
         'enabled' => true,
+        'path' => null,
     ],
 
     /*

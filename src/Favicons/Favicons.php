@@ -118,9 +118,13 @@ class Favicons
         File::deleteDirectory(self::root());
     }
 
+    /**
+     * Where the icons are kept: `favicons.path`, or storage/app/marketing-toolkit/favicons. Saving
+     * Brand deletes this whole directory, so a site's parallel tests give each process its own.
+     */
     private static function root(): string
     {
-        return storage_path('app/marketing-toolkit/favicons');
+        return (string) (config('marketing-toolkit.favicons.path') ?: storage_path('app/marketing-toolkit/favicons'));
     }
 
     protected function directory(): ?string

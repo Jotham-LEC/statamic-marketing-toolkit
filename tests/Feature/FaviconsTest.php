@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Str;
 use JothamLec\MarketingToolkit\Favicons\Favicons;
 use JothamLec\MarketingToolkit\Favicons\Raster;
 use Statamic\Facades\AssetContainer;
@@ -16,11 +17,33 @@ function iconGlobal(string $file, string $bytes, array $values = []): void
     seoGlobal(['favicon' => $file, ...$values]);
 }
 
-/** Where the icons are kept, as Favicons keeps them. */
+/** Where the icons are kept, as Favicons keeps them by default. */
 function faviconsRoot(): string
 {
     return storage_path('app/marketing-toolkit/favicons');
 }
+
+test('keeps the icons in favicons.path, and saving Brand empties only that directory', function () {
+    $path = storage_path('framework/testing/favicons-'.Str::random(8));
+    config(['marketing-toolkit.favicons.path' => $path]);
+    iconGlobal('icon.png', file_get_contents(__DIR__.'/../fixtures/share.png'));
+    $first = $path.'/default/'.app(Favicons::class)->version();
+
+    $this->get('https://example.test/favicon.ico')->assertOk();
+    expect(File::exists($first.'/favicon.ico'))->toBeTrue()
+        ->and(File::isDirectory(faviconsRoot()))->toBeFalse();
+
+    // Another process's icons, under the default directory, outlive this one's Brand save.
+    File::ensureDirectoryExists(faviconsRoot());
+    seoGlobal(['favicon' => 'icon.png', 'theme_color' => '#010203']);
+
+    expect(File::isDirectory($first))->toBeFalse()
+        ->and(File::exists($path.'/default/'.app(Favicons::class)->version().'/favicon.ico'))->toBeTrue()
+        ->and(File::isDirectory(faviconsRoot()))->toBeTrue();
+
+    File::deleteDirectory(faviconsRoot());
+    File::deleteDirectory($path);
+});
 
 function pngSize(string $bytes): array
 {
